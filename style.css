@@ -1,0 +1,1252 @@
+﻿/* =========================================================
+   LOTUS BLOOM — FULL CSS
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    background: #000;
+}
+
+body {
+    position: relative;
+    background:
+        radial-gradient(
+            ellipse at 50% 72%,
+            #12050b 0%,
+            #050206 55%,
+            #000 100%
+        );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =========================================================
+   BACKGROUND
+   ========================================================= */
+
+.vignette {
+    position: fixed;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 30%,
+            rgba(0, 0, 0, 0.92) 100%
+        );
+
+    z-index: 100;
+    pointer-events: none;
+}
+
+.spotlight {
+    position: fixed;
+
+    top: 35%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 90vw;
+    height: 90vh;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 40, 120, 0.08) 0%,
+            transparent 70%
+        );
+
+    filter: blur(50px);
+
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* =========================================================
+   START OVERLAY
+   ========================================================= */
+
+.trigger-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.86);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    z-index: 200;
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+        visibility 0.8s;
+}
+
+.trigger-overlay.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* =========================================================
+   GLASS CARD
+   ========================================================= */
+
+.glass-card {
+    position: relative;
+
+    width: min(85vw, 340px);
+
+    background: rgba(22, 8, 15, 0.62);
+
+    border:
+        1px solid rgba(255, 70, 140, 0.22);
+
+    border-radius: 24px;
+
+    padding: 35px 24px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.7),
+        0 0 40px rgba(255, 30, 100, 0.12);
+
+    transform: scale(1);
+
+    transition:
+        transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    overflow: hidden;
+}
+
+.trigger-overlay.fade-out .glass-card {
+    transform: scale(0.85);
+}
+
+.card-glow {
+    position: absolute;
+
+    width: 160px;
+    height: 160px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 40, 120, 0.18) 0%,
+            transparent 70%
+        );
+
+    top: -50px;
+    left: -50px;
+
+    filter: blur(15px);
+
+    pointer-events: none;
+}
+
+/* =========================================================
+   LOTUS ICON
+   ========================================================= */
+
+.lotus-icon {
+    font-size: 54px;
+
+    margin-bottom: 12px;
+
+    filter:
+        drop-shadow(
+            0 4px 15px rgba(255, 60, 130, 0.45)
+        );
+
+    animation:
+        pulseLotusIcon 2s ease-in-out infinite;
+}
+
+@keyframes pulseLotusIcon {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+}
+
+/* Compatibility if old HTML still says rose-icon */
+.rose-icon {
+    font-size: 54px;
+    margin-bottom: 12px;
+
+    filter:
+        drop-shadow(
+            0 4px 15px rgba(255, 60, 130, 0.45)
+        );
+
+    animation:
+        pulseLotusIcon 2s ease-in-out infinite;
+}
+
+/* =========================================================
+   CARD TITLE
+   ========================================================= */
+
+.glass-card .title {
+    color: #fff;
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 26px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 22px;
+
+    text-shadow:
+        0 0 10px rgba(255, 255, 255, 0.12);
+}
+
+/* =========================================================
+   LOADING BAR
+   ========================================================= */
+
+.loading-bar-container {
+    width: 100%;
+    height: 6px;
+
+    background:
+        rgba(255, 255, 255, 0.06);
+
+    border-radius: 3px;
+
+    overflow: hidden;
+
+    margin-bottom: 10px;
+}
+
+.loading-bar {
+    width: 0%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            to right,
+            #ff3d88,
+            #ff0870
+        );
+
+    border-radius: 3px;
+
+    transition:
+        width 0.1s linear;
+}
+
+.status-text {
+    font-size: 12px;
+
+    color: #b8a5b1;
+
+    font-family: 'Fira Code', monospace;
+
+    margin-bottom: 26px;
+}
+
+/* =========================================================
+   START BUTTON
+   ========================================================= */
+
+.start-button {
+    position: relative;
+
+    width: 100%;
+
+    padding: 16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff3d88 0%,
+            #ff0870 100%
+        );
+
+    border: none;
+    border-radius: 12px;
+
+    color: #fff;
+
+    font-family: 'Inter', sans-serif;
+
+    font-weight: 700;
+    font-size: 14px;
+
+    letter-spacing: 1.5px;
+
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s,
+        opacity 0.3s;
+
+    box-shadow:
+        0 5px 20px rgba(255, 0, 100, 0.3);
+}
+
+.start-button:disabled {
+    background:
+        rgba(255, 255, 255, 0.08);
+
+    color:
+        rgba(255, 255, 255, 0.3);
+
+    cursor: not-allowed;
+
+    box-shadow: none;
+
+    transform: none !important;
+}
+
+.start-button:not(:disabled):hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 25px rgba(255, 0, 100, 0.5),
+        0 0 15px rgba(255, 50, 120, 0.3);
+}
+
+.start-button:active {
+    transform: translateY(1px);
+}
+
+.btn-shine {
+    position: absolute;
+
+    top: 0;
+    left: -100%;
+
+    width: 50%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            to right,
+            transparent,
+            rgba(255, 255, 255, 0.2),
+            transparent
+        );
+
+    transform: skewX(-25deg);
+}
+
+.start-button:not(:disabled):hover .btn-shine {
+    animation:
+        shine 1.2s ease-in-out infinite;
+}
+
+@keyframes shine {
+    100% {
+        left: 150%;
+    }
+}
+
+/* =========================================================
+   AMBIENT LIGHT
+   ========================================================= */
+
+.ambient-light {
+    position: fixed;
+
+    width: 500px;
+    height: 500px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 50, 130, 0.13) 0%,
+            rgba(255, 30, 100, 0.05) 40%,
+            transparent 65%
+        );
+
+    top: 32%;
+    left: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    z-index: 5;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    transition:
+        opacity 3s ease;
+}
+
+.ambient-light.visible {
+    opacity: 1;
+}
+
+/* =========================================================
+   3D SCENE
+   ========================================================= */
+
+.scene {
+    position: relative;
+
+    perspective: 1200px;
+    perspective-origin: 50% 38%;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding-bottom: 5vh;
+
+    z-index: 20;
+
+    transform: scale(0.95);
+}
+
+/* =========================================================
+   LOTUS WRAPPER
+   ========================================================= */
+
+.lotus-wrapper,
+.rose-wrapper {
+    position: relative;
+
+    width: 300px;
+    height: 480px;
+
+    transform-style: preserve-3d;
+
+    transform:
+        rotateX(-12deg)
+        rotateY(0deg);
+
+    will-change: transform;
+}
+
+.lotus-wrapper.rotating,
+.rose-wrapper.rotating {
+    animation:
+        rotateLotus 30s linear infinite;
+}
+
+@keyframes rotateLotus {
+
+    from {
+        transform:
+            rotateX(-12deg)
+            rotateY(0deg);
+    }
+
+    to {
+        transform:
+            rotateX(-12deg)
+            rotateY(360deg);
+    }
+}
+
+/* =========================================================
+   STEM
+   ========================================================= */
+
+.stem-group {
+    position: absolute;
+
+    bottom: 0;
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    width: 10px;
+    height: 250px;
+
+    transform-style: preserve-3d;
+}
+
+.stem {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 0%;
+
+    background:
+        linear-gradient(
+            to top,
+            #063615 0%,
+            #0c5428 35%,
+            #16833e 70%,
+            #0d5429 100%
+        );
+
+    border-radius: 5px;
+
+    transition:
+        height 2.2s cubic-bezier(0.22, 1, 0.36, 1);
+
+    overflow: hidden;
+
+    will-change: height;
+}
+
+.stem.grow {
+    height: 100%;
+}
+
+.stem-highlight {
+    position: absolute;
+
+    top: 0;
+    left: 1px;
+
+    width: 2.5px;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            to bottom,
+            transparent,
+            rgba(170, 255, 200, 0.2),
+            transparent
+        );
+}
+
+/* =========================================================
+   LOTUS LEAVES
+   ========================================================= */
+
+.leaf {
+    position: absolute;
+
+    width: 60px;
+    height: 30px;
+
+    opacity: 0;
+
+    transition:
+        opacity 0.6s ease,
+        transform 1.1s
+        cubic-bezier(0.34, 1.45, 0.64, 1);
+
+    z-index: 2;
+
+    will-change:
+        transform,
+        opacity;
+}
+
+.leaf::before {
+    content: '';
+
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            160deg,
+            #31a957 0%,
+            #16813c 45%,
+            #063615 100%
+        );
+
+    border-radius:
+        5px 75% 5px 75%;
+
+    box-shadow:
+        0 0 8px rgba(30, 180, 80, 0.15);
+}
+
+.leaf-vein {
+    position: absolute;
+
+    width: 70%;
+    height: 1px;
+
+    background:
+        rgba(180, 255, 200, 0.2);
+
+    top: 48%;
+    left: 15%;
+
+    z-index: 1;
+}
+
+.leaf-left {
+    left: -58px;
+    bottom: 56%;
+
+    transform-origin:
+        right center;
+
+    transform:
+        rotate(35deg)
+        scale(0);
+}
+
+.leaf-right {
+    left: 10px;
+    bottom: 38%;
+
+    transform-origin:
+        left center;
+
+    transform:
+        rotate(-35deg)
+        scale(0);
+}
+
+.leaf.visible {
+    opacity: 1;
+}
+
+.leaf-left.visible {
+    transform:
+        rotate(15deg)
+        scale(1);
+}
+
+.leaf-right.visible {
+    transform:
+        rotate(-15deg)
+        scale(1);
+}
+
+/* =========================================================
+   LOTUS CALYX / BASE
+   ========================================================= */
+
+.calyx {
+    position: absolute;
+
+    bottom: 242px;
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    width: 0;
+    height: 0;
+
+    transform-style: preserve-3d;
+
+    z-index: 3;
+}
+
+.sepal {
+    position: absolute;
+
+    bottom: -5px;
+    left: 50%;
+
+    width: 18px;
+    height: 40px;
+
+    transform-origin:
+        50% 100%;
+
+    background:
+        linear-gradient(
+            to top,
+            #063615 0%,
+            #14763a 45%,
+            #35ad5c 100%
+        );
+
+    border-radius:
+        50% 50% 10% 10%;
+
+    clip-path:
+        polygon(
+            10% 100%,
+            0% 30%,
+            50% 0%,
+            100% 30%,
+            90% 100%
+        );
+
+    opacity: 0;
+
+    transform:
+        translateX(-50%)
+        rotateY(var(--sepal-angle, 0deg))
+        rotateX(70deg)
+        scale(0.3);
+
+    transition:
+        transform 1.3s
+        cubic-bezier(0.25, 1, 0.5, 1)
+        var(--sepal-delay, 0s),
+
+        opacity 0.5s ease
+        var(--sepal-delay, 0s);
+
+    will-change:
+        transform,
+        opacity;
+}
+
+.calyx.visible .sepal {
+    opacity: 0.95;
+
+    transform:
+        translateX(-50%)
+        rotateY(var(--sepal-angle, 0deg))
+        rotateX(var(--sepal-curl, 25deg))
+        scale(1);
+}
+
+/* =========================================================
+   LOTUS HEAD
+   ========================================================= */
+
+.lotus-head,
+.rose-head {
+    position: absolute;
+
+    bottom: 245px;
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    width: 0;
+    height: 0;
+
+    transform-style: preserve-3d;
+
+    z-index: 10;
+}
+
+/* =========================================================
+   LOTUS GLOW
+   ========================================================= */
+
+.lotus-glow,
+.rose-glow {
+    position: absolute;
+
+    width: 430px;
+    height: 430px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+
+            rgba(255, 90, 165, 0.30) 0%,
+            rgba(255, 55, 135, 0.16) 30%,
+            rgba(220, 30, 100, 0.07) 52%,
+            transparent 72%
+        );
+
+    filter: blur(10px);
+
+    top: 50%;
+    left: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    opacity: 0;
+
+    transition:
+        opacity 3.5s ease;
+
+    z-index: -1;
+
+    pointer-events: none;
+}
+
+.lotus-glow-inner,
+.rose-glow-inner {
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+
+            rgba(255, 150, 205, 0.30) 0%,
+            rgba(255, 80, 155, 0.15) 42%,
+            transparent 68%
+        );
+
+    filter: blur(5px);
+
+    top: 50%;
+    left: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    opacity: 0;
+
+    transition:
+        opacity 2s ease 0.8s;
+
+    z-index: -1;
+
+    pointer-events: none;
+}
+
+.lotus-head.blooming .lotus-glow,
+.rose-head.blooming .rose-glow {
+    opacity: 1;
+}
+
+.lotus-head.blooming .lotus-glow-inner,
+.rose-head.blooming .rose-glow-inner {
+    opacity: 1;
+}
+
+/* =========================================================
+   LOTUS PETALS
+   ========================================================= */
+
+.petal {
+    position: absolute;
+
+    bottom: 0;
+    left: 50%;
+
+    transform-origin:
+        50% 100%;
+
+    opacity: 0;
+
+    will-change:
+        transform,
+        opacity;
+
+    /*
+       IMPORTANT:
+       This makes the petals VISIBLE even before
+       the bloom animation finishes.
+    */
+
+    border-radius:
+        50% 50% 45% 45%
+        /
+        60% 60% 40% 40%;
+
+    transform:
+        translateX(-50%)
+        rotateY(var(--angle, 0deg))
+        translateZ(0px)
+        rotateX(90deg)
+        scale(0.05);
+
+    transition:
+        transform
+        var(--bloom-dur, 2s)
+        cubic-bezier(0.25, 1, 0.35, 1)
+        var(--delay, 0s),
+
+        opacity
+        0.8s ease
+        var(--delay, 0s);
+}
+
+/* =========================================================
+   BLOOM
+   ========================================================= */
+
+.lotus-head.blooming .petal,
+.rose-head.blooming .petal {
+    opacity: 1;
+
+    transform:
+        translateX(-50%)
+        rotateY(var(--angle, 0deg))
+        translateZ(var(--tz, 0px))
+        rotateX(var(--curl, 30deg))
+        scale(var(--scale, 1));
+}
+
+/* =========================================================
+   LOTUS PETAL COLORS
+   ========================================================= */
+
+.petal-bud {
+    background:
+        linear-gradient(
+            to bottom,
+            #ff6fa9 0%,
+            #d82d70 45%,
+            #721334 100%
+        );
+
+    box-shadow:
+        0 0 12px rgba(255, 70, 140, 0.15);
+}
+
+.petal-core {
+    background:
+        linear-gradient(
+            to bottom,
+            #ff86b8 0%,
+            #ed3c7e 45%,
+            #8a1643 100%
+        );
+}
+
+.petal-inner {
+    background:
+        linear-gradient(
+            to bottom,
+            #ff9ac5 0%,
+            #ef4c8d 45%,
+            #921844 100%
+        );
+}
+
+.petal-mid-inner {
+    background:
+        linear-gradient(
+            to bottom,
+            #ffafd0 0%,
+            #f25b98 45%,
+            #a51e50 100%
+        );
+}
+
+.petal-mid {
+    background:
+        linear-gradient(
+            to bottom,
+            #ffc0da 0%,
+            #f66da5 45%,
+            #b2265c 100%
+        );
+}
+
+.petal-outer {
+    background:
+        linear-gradient(
+            to bottom,
+            #ffd0e4 0%,
+            #fa7eb1 45%,
+            #c52e68 100%
+        );
+}
+
+.petal-blush {
+    background:
+        linear-gradient(
+            to bottom,
+            #ffe0ec 0%,
+            #ff91bd 45%,
+            #d63772 100%
+        );
+}
+
+/* =========================================================
+   PETAL HIGHLIGHT
+   ========================================================= */
+
+.petal::after {
+    content: '';
+
+    position: absolute;
+
+    width: 55%;
+    height: 45%;
+
+    top: 10%;
+    left: 22%;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(255, 255, 255, 0.18),
+            transparent 70%
+        );
+
+    pointer-events: none;
+}
+
+/* =========================================================
+   FALLING LOTUS PETALS
+   ========================================================= */
+
+.falling-petal {
+    position: fixed;
+
+    width: var(--fp-w, 13px);
+    height: var(--fp-h, 17px);
+
+    background:
+        radial-gradient(
+            ellipse at 40% 30%,
+            var(--fp-c1, #ff7eae),
+            var(--fp-c2, #8d1644) 75%
+        );
+
+    border-radius:
+        50% 50% 45% 55%
+        /
+        60% 60% 40% 40%;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    z-index: 50;
+
+    animation:
+        fallSway
+        var(--f-dur, 7s)
+        linear
+        forwards;
+
+    animation-delay:
+        var(--f-delay, 0s);
+
+    will-change:
+        transform,
+        opacity;
+}
+
+@keyframes fallSway {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translateX(0)
+            translateY(0)
+            rotate(0deg)
+            rotateY(0deg)
+            scale(1);
+    }
+
+    8% {
+        opacity: 0.85;
+    }
+
+    25% {
+        transform:
+            translateX(var(--s1, 35px))
+            translateY(20vh)
+            rotate(70deg)
+            rotateY(40deg)
+            scale(0.95);
+    }
+
+    50% {
+        transform:
+            translateX(var(--s2, -25px))
+            translateY(48vh)
+            rotate(160deg)
+            rotateY(90deg)
+            scale(0.88);
+    }
+
+    75% {
+        transform:
+            translateX(var(--s3, 35px))
+            translateY(75vh)
+            rotate(270deg)
+            rotateY(150deg)
+            scale(0.78);
+
+        opacity: 0.55;
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            translateX(var(--s4, 10px))
+            translateY(108vh)
+            rotate(390deg)
+            rotateY(210deg)
+            scale(0.55);
+    }
+}
+
+/* =========================================================
+   END MESSAGE
+   ========================================================= */
+
+.end-text {
+    position: fixed;
+
+    bottom: 8%;
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    text-align: center;
+
+    opacity: 0;
+
+    transition:
+        opacity 2s ease;
+
+    z-index: 60;
+
+    width: 100%;
+}
+
+.end-text.visible {
+    opacity: 1;
+}
+
+.tagline {
+    font-family:
+        'Playfair Display',
+        serif;
+
+    font-style: italic;
+
+    font-size:
+        clamp(18px, 5.5vw, 30px);
+
+    color:
+        rgba(255, 205, 225, 0.95);
+
+    letter-spacing: 4px;
+
+    text-transform: lowercase;
+
+    text-shadow:
+        0 0 25px rgba(255, 80, 150, 0.4),
+        0 0 60px rgba(255, 50, 120, 0.15);
+
+    margin-bottom: 8px;
+}
+
+.lotus-emoji,
+.rose-emoji {
+    font-size: 32px;
+
+    display: block;
+
+    animation:
+        floatEmoji
+        3s ease-in-out infinite;
+}
+
+@keyframes floatEmoji {
+
+    0%,
+    100% {
+        transform:
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateY(-8px);
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .lotus-wrapper,
+    .rose-wrapper {
+        transform:
+            scale(0.82)
+            rotateX(-12deg);
+    }
+
+    .tagline {
+        letter-spacing: 2px;
+    }
+}
+
+/* =========================================================
+   SMALL HEIGHT DEVICES
+   ========================================================= */
+
+@media (max-height: 600px) {
+
+    .lotus-wrapper,
+    .rose-wrapper {
+        transform:
+            scale(0.68)
+            rotateX(-12deg);
+    }
+
+    .end-text {
+        bottom: 3%;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
